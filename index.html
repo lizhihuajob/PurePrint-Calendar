@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PurePrint Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 配置工具栏 -->
+        <nav class="toolbar" id="toolbar">
+            <div class="toolbar-content">
+                <h1 class="app-title">PurePrint Calendar</h1>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="year-select">年份</label>
+                        <select id="year-select" class="select-input"></select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="month-select">月份</label>
+                        <select id="month-select" class="select-input"></select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="start-day">起始日</label>
+                        <select id="start-day" class="select-input">
+                            <option value="0">周日</option>
+                            <option value="1">周一</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group checkbox-group">
+                        <input type="checkbox" id="show-lunar" class="checkbox-input">
+                        <label for="show-lunar">显示农历/节气</label>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="remark">备注</label>
+                        <input type="text" id="remark" class="text-input" placeholder="输入备注...">
+                    </div>
+                    
+                    <button id="print-btn" class="print-btn">打印 / 保存为PDF</button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- 预览区域 -->
+        <main class="preview-container">
+            <div class="paper" id="calendar-paper">
+                <!-- 备注区域 -->
+                <div class="remark-area" id="remark-area"></div>
+                
+                <!-- 日历标题 -->
+                <header class="calendar-header">
+                    <div class="year" id="calendar-year"></div>
+                    <div class="month" id="calendar-month"></div>
+                </header>
+                
+                <!-- 星期表头 -->
+                <div class="weekdays" id="weekdays-header"></div>
+                
+                <!-- 日期网格 -->
+                <div class="days-grid" id="days-grid"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
